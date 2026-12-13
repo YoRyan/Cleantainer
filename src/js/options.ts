@@ -255,7 +255,7 @@ async function importJsonChangeHandler(this: HTMLInputElement, ev: Event) {
         return;
     }
 
-    notJson: do {
+    notJson: {
         const [file] = fileList;
         if (file.type !== "application/json") {
             break notJson;
@@ -290,7 +290,7 @@ async function importJsonChangeHandler(this: HTMLInputElement, ev: Event) {
         await setShortcutsSectionForIndex(getSelectedShortcutIndex());
 
         return;
-    } while (false);
+    }
     alert(browser.i18n.getMessage("importErrorNotJson"));
 }
 

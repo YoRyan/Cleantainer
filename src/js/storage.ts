@@ -29,7 +29,7 @@ export function readOptions(obj: unknown): Options {
     let shortcuts: Shortcut[] = [],
         pinnedIds: string[] = [],
         uiDensity: "default" | "touch" = "default";
-    fail: do {
+    fail: {
         if (typeof obj !== "object" || obj === null) {
             break fail;
         }
@@ -49,7 +49,7 @@ export function readOptions(obj: unknown): Options {
         if ("uiDensity" in obj && obj.uiDensity === "touch") {
             uiDensity = "touch";
         }
-    } while (false);
+    }
 
     // Ensure shortcuts has the correct number of items.
     while (shortcuts.length < nShortcuts) {
@@ -67,7 +67,7 @@ function readShortcut(obj: unknown): Shortcut {
             enabled: false,
             regex: "",
         };
-    fail: do {
+    fail: {
         if (typeof obj !== "object" || obj === null) {
             break fail;
         }
@@ -105,7 +105,7 @@ function readShortcut(obj: unknown): Shortcut {
                     : "";
             userContainerNames = { enabled, regex };
         }
-    } while (false);
+    }
     return {
         defaultContainer,
         privateContainer,
