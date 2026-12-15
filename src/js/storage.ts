@@ -1,5 +1,6 @@
 export type Options = {
     shortcuts: Shortcut[];
+    onStartupShortcut: Shortcut;
     pinnedIds: string[];
     uiDensity: "default" | "touch";
 };
@@ -27,6 +28,7 @@ export async function writeLocalOptions(options: Options) {
 
 export function readOptions(obj: unknown): Options {
     let shortcuts: Shortcut[] = [],
+        onStartupShortcut: Shortcut = readShortcut(undefined),
         pinnedIds: string[] = [],
         uiDensity: "default" | "touch" = "default";
     fail: {
@@ -38,6 +40,10 @@ export function readOptions(obj: unknown): Options {
             shortcuts = Array.from(Object.values(Object(obj.shortcuts))).map(
                 readShortcut,
             );
+        }
+
+        if ("onStartupShortcut" in obj) {
+            onStartupShortcut = readShortcut(obj.onStartupShortcut);
         }
 
         if ("pinnedIds" in obj) {
@@ -56,7 +62,7 @@ export function readOptions(obj: unknown): Options {
         shortcuts.push(readShortcut(undefined));
     }
 
-    return { shortcuts, pinnedIds, uiDensity };
+    return { shortcuts, onStartupShortcut, pinnedIds, uiDensity };
 }
 
 function readShortcut(obj: unknown): Shortcut {

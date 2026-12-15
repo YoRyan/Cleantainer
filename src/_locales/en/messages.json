@@ -100,8 +100,8 @@
         "description": "Keyboard shortcut description for clean shortcut 4."
     },
     "cleanShortcutDescription": {
-        "message": "Clean containers using the keyboard shortcuts $SHORTCUTS$ for the extension. Each shortcut cleans a unique list of containers.",
-        "description": "Explanation text for the keyboard shortcut clean feature.",
+        "message": "Clean containers using the keyboard shortcuts $SHORTCUTS$ for the extension, or during certain browser events. Each shortcut or event cleans a unique list of containers.",
+        "description": "Explanation text for the keyboard shortcut and browser event clean feature.",
         "placeholders": {
             "shortcuts": {
                 "content": "$1",
@@ -114,11 +114,11 @@
         "description": "Text for the link to the extension's shortcut settings."
     },
     "cleanShortcutSelectLabel": {
-        "message": "Choose a shortcut to configure",
+        "message": "Choose a shortcut or event to configure",
         "description": "Label text for the select menu to choose a clean shortcut to configure."
     },
     "cleanShortcutSelect1": {
-        "message": "#1 - $KEYS$",
+        "message": "Shortcut #1 - $KEYS$",
         "description": "Select item text to modify clean shortcut 1.",
         "placeholders": {
             "keys": {
@@ -128,7 +128,7 @@
         }
     },
     "cleanShortcutSelect2": {
-        "message": "#2 - $KEYS$",
+        "message": "Shortcut #2 - $KEYS$",
         "description": "Select item text to modify clean shortcut 2.",
         "placeholders": {
             "keys": {
@@ -138,7 +138,7 @@
         }
     },
     "cleanShortcutSelect3": {
-        "message": "#3 - $KEYS$",
+        "message": "Shortcut #3 - $KEYS$",
         "description": "Select item text to modify clean shortcut 3.",
         "placeholders": {
             "keys": {
@@ -148,7 +148,7 @@
         }
     },
     "cleanShortcutSelect4": {
-        "message": "#4 - $KEYS$",
+        "message": "Shortcut #4 - $KEYS$",
         "description": "Select item text to modify clean shortcut 4.",
         "placeholders": {
             "keys": {
@@ -156,6 +156,10 @@
                 "example": "Shift+Alt+Delete"
             }
         }
+    },
+    "cleanShortcutSelectOnStartup": {
+        "message": "When Firefox starts",
+        "description": "Select item text to modify the clean event that fires on browser startup."
     },
     "cleanShortcutSelectUnassigned": {
         "message": "(Not Assigned)",
@@ -166,7 +170,7 @@
         "description": "Description text for regular expression input. Includes a warning that this feature is for advanced users."
     },
     "cleanShortcutNotifyTitle": {
-        "message": "Cleantainer - Shortcut Clean",
+        "message": "Cleantainer",
         "description": "Title for the OS notification when activating a clean shortcut."
     },
     "cleanShortcutNotifyMessage": {

@@ -1,8 +1,10 @@
 import { createTextWithAnchors } from "./i18n.js";
 import {
+    Options,
     readExtensionShortcuts,
     readLocalOptions,
     readOptions,
+    Shortcut,
     writeExtensionShortcuts,
     writeLocalOptions,
 } from "./storage.js";
@@ -103,13 +105,12 @@ async function setupShortcutsSection() {
     select.addEventListener("change", shortcutSelectHandler);
 
     // Initialize the input element states to be consistent with storage.
-    await setShortcutsSectionForIndex(getSelectedShortcutIndex());
+    await setShortcutsSectionForCurrentSelection();
 }
 
 async function containerCheckboxHandler(this: HTMLInputElement, ev: Event) {
-    const idx = getSelectedShortcutIndex();
     let options = await readLocalOptions(),
-        shortcut = options.shortcuts[idx];
+        shortcut = getSelectedShortcut(options);
 
     const { cookieStoreId } = this.dataset;
     const { checked } = this;
@@ -136,9 +137,8 @@ async function containerCheckboxHandler(this: HTMLInputElement, ev: Event) {
 }
 
 async function regexCheckboxHandler(this: HTMLInputElement, ev: Event) {
-    const idx = getSelectedShortcutIndex();
     let options = await readLocalOptions(),
-        shortcut = options.shortcuts[idx];
+        shortcut = getSelectedShortcut(options);
 
     const { checked } = this;
     shortcut.userContainerNames.enabled = checked;
@@ -152,9 +152,8 @@ async function regexCheckboxHandler(this: HTMLInputElement, ev: Event) {
 }
 
 async function regexTextareaHandler(this: HTMLTextAreaElement, ev: Event) {
-    const idx = getSelectedShortcutIndex();
     let options = await readLocalOptions(),
-        shortcut = options.shortcuts[idx];
+        shortcut = getSelectedShortcut(options);
 
     shortcut.userContainerNames.regex = this.value;
 
@@ -162,20 +161,34 @@ async function regexTextareaHandler(this: HTMLTextAreaElement, ev: Event) {
 }
 
 async function shortcutSelectHandler(this: HTMLSelectElement, ev: Event) {
-    const idx = parseInt(this.value) - 1;
-    await setShortcutsSectionForIndex(idx);
+    const options = await readLocalOptions();
+    const shortcut = getSelectedShortcutForSelectValue(options, this.value);
+    await setShortcutsSectionFor(shortcut);
 }
 
-function getSelectedShortcutIndex() {
+async function setShortcutsSectionForCurrentSelection() {
+    const options = await readLocalOptions();
+    await setShortcutsSectionFor(getSelectedShortcut(options));
+}
+
+function getSelectedShortcut(options: Options) {
     const select = document.querySelector(
         "#clean-shortcut-select",
     ) as HTMLSelectElement;
-    return parseInt(select.value) - 1;
+    return getSelectedShortcutForSelectValue(options, select.value);
 }
 
-async function setShortcutsSectionForIndex(idx: number) {
-    const options = await readLocalOptions();
-    const shortcut = options.shortcuts[idx];
+function getSelectedShortcutForSelectValue(options: Options, value: string) {
+    switch (value) {
+        case "on-startup":
+            return options.onStartupShortcut;
+        default:
+            const idx = parseInt(value) - 1;
+            return options.shortcuts[idx];
+    }
+}
+
+async function setShortcutsSectionFor(shortcut: Shortcut) {
     const ucSet = new Set(shortcut.userContainerIds);
 
     const fieldset = document.querySelector("#clean-shortcut") as HTMLElement;
@@ -287,7 +300,7 @@ async function importJsonChangeHandler(this: HTMLInputElement, ev: Event) {
         alert(browser.i18n.getMessage("importFromFileSuccessful", file.name));
 
         // Make controls reflect the restored settings.
-        await setShortcutsSectionForIndex(getSelectedShortcutIndex());
+        await setShortcutsSectionForCurrentSelection();
 
         return;
     }
@@ -339,10 +352,23 @@ class ShortcutSelect extends HTMLSelectElement {
         );
         const options = this.querySelectorAll("option");
         options.forEach(o => {
-            const i = o.value;
-            const message = "cleanShortcutSelect" + i;
-            const shortcut = shortcuts.get("clean-shortcut-" + i) as string;
-            o.textContent = browser.i18n.getMessage(message, [shortcut]);
+            let text: string;
+            switch (o.value) {
+                case "on-startup":
+                    text = browser.i18n.getMessage(
+                        "cleanShortcutSelectOnStartup",
+                    );
+                    break;
+                default:
+                    const i = o.value;
+                    const message = "cleanShortcutSelect" + i;
+                    const shortcut = shortcuts.get(
+                        "clean-shortcut-" + i,
+                    ) as string;
+                    text = browser.i18n.getMessage(message, [shortcut]);
+                    break;
+            }
+            o.textContent = text;
         });
     }
 }
